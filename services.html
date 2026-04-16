@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Eventara</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .service-detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .service-detail-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-gold);
+      border-color: rgba(201,168,76,0.4);
+    }
+    .service-detail-img {
+      width: 100%; height: 220px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .service-detail-card:hover .service-detail-img { transform: scale(1.05); }
+    .service-detail-body { padding: 26px; }
+    .service-feature-list { list-style: none; padding: 0; margin: 14px 0 0; }
+    .service-feature-list li {
+      font-size: .88rem;
+      color: var(--text-muted);
+      padding: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .service-feature-list li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: .65rem;
+    }
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      text-align: center;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+    .pricing-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(201,168,76,0.06) 100%);
+    }
+    .pricing-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-gold); }
+    .pricing-badge {
+      position: absolute;
+      top: 16px; right: -24px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 32px;
+      transform: rotate(45deg);
+    }
+    .pricing-tier {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .pricing-price {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+    }
+    .pricing-price sup { font-size: 1.2rem; vertical-align: top; margin-top: 10px; }
+    .pricing-period {
+      font-size: .8rem;
+      color: var(--text-muted);
+      margin: 6px 0 20px;
+    }
+    .pricing-features { list-style: none; padding: 0; text-align: left; margin-bottom: 26px; }
+    .pricing-features li {
+      font-size: .88rem;
+      color: var(--text-muted);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pricing-features li:last-child { border: none; }
+    .pricing-features li i { color: var(--gold); font-size: .75rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Event<span>ara</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button id="darkModeToggle">☾ Dark</button>
+        <a href="booking.html" class="btn-gold">Book Now</a>
+        <a href="login.html" class="btn-outline-gold" style="padding:12px 20px;font-size:.78rem">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg">
+    <div class="page-hero-bg-img" style="background-image:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1400&q=80')"></div>
+  </div>
+  <div class="container page-hero-content">
+    <div class="breadcrumb-custom">
+      <a href="index.html">Home</a> <span>/</span> <span style="color:var(--gold)">Services</span>
+    </div>
+    <div class="section-label">What We Offer</div>
+    <h1 class="section-title" style="font-size:clamp(2.2rem,5vw,3.8rem)">Our <em>Services</em></h1>
+  </div>
+</section>
+
+<!-- SERVICES GRID -->
+<section style="padding:90px 0;background:var(--dark)">
+  <div class="container">
+    <div class="text-center mb-5 animate-on-scroll">
+      <div class="section-label">Full-Service Planning</div>
+      <h2 class="section-title">Everything For Your <em>Perfect Event</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle">From concept to execution — we handle every detail so you can simply enjoy.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Wedding Planning -->
+      <div class="col-md-6 col-xl-4 animate-on-scroll delay-1">
+        <div class="service-detail-card">
+          <div style="overflow:hidden">
+            <img class="service-detail-img" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80" alt="Wedding Planning" loading="lazy" />
+          </div>
+          <div class="service-detail-body">
+            <div class="service-icon" style="width:48px;height:48px;font-size:1.2rem;margin-bottom:14px">💍</div>
+            <div class="service-title">Wedding Planning</div>
+            <p class="service-desc">The most important day of your life deserves nothing less than perfection. We manage every aspect from venue selection to the final send-off.</p>
+            <ul class="service-feature-list">
+              <li>Venue scouting & negotiation</li>
+              <li>Custom theme & décor design</li>
+              <li>Vendor coordination</li>
+              <li>Day-of timeline management</li>
+              <li>Honeymoon planning support</li>
+            </ul>
+            <a href="booking.html" class="btn-gold d-inline-block mt-4" style="padding:10px 22px;font-size:.78rem">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Birthday Parties -->
+      <div class="col-md-6 col-xl-4 animate-on-scroll delay-2">
+        <div class="service-detail-card">
+          <div style="overflow:hidden">
+            <img class="service-detail-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80" alt="Birthday" loading="lazy" />
+          </div>
+          <div class="service-detail-body">
+            <div class="service-icon" style="width:48px;height:48px;font-size:1.2rem;margin-bottom:14px">🎂</div>
+            <div class="service-title">Birthday Parties</div>
+            <p class="service-desc">From whimsical kids' parties to glamorous milestone celebrations — every birthday is a story waiting to be told beautifully.</p>
+            <ul class="service-feature-list">
+              <li>Themed decoration packages</li>
+              <li>Entertainment & activities</li>
+              <li>Custom cake & dessert tables</li>
+              <li>Photo booth & memories</li>
+              <li>Guest management</li>
+            </ul>
+            <a href="booking.html" class="btn-gold d-inline-block mt-4" style="padding:10px 22px;font-size:.78rem">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corporate Events -->
+      <div class="col-md-6 col-xl-4 animate-on-scroll delay-3">
+        <div class="service-detail-card">
+          <div style="overflow:hidden">
+            <img class="service-detail-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Corporate" loading="lazy" />
+          </div>
+          <div class="service-detail-body">
+            <div class="service-icon" style="width:48px;height:48px;font-size:1.2rem;margin-bottom:14px">🏢</div>
+            <div class="service-title">Corporate Events</div>
+            <p class="service-desc">Conferences, product launches, award nights, and team retreats — we make your brand shine in every setting.</p>
+            <ul class="service-feature-list">
+              <li>Conference & seminar planning</li>
+              <li>Product launch events</li>
+              <li>Team building experiences</li>
+              <li>AV & tech setup</li>
+              <li>Corporate gifting</li>
+            </ul>
+            <a href="booking.html" class="btn-gold d-inline-block mt-4" style="padding:10px 22px;font-size:.78rem">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorations -->
+      <div class="col-md-6 col-xl-4 animate-on-scroll delay-1">
+        <div class="service-detail-card">
+          <div style="overflow:hidden">
+            <img class="service-detail-img" src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=600&q=80" alt="Decorations" loading="lazy" />
+          </div>
+          <div class="service-detail-body">
+            <div class="service-icon" style="width:48px;height:48px;font-size:1.2rem;margin-bottom:14px">🌸</div>
+            <div class="service-title">Floral & Décor</div>
+            <p class="service-desc">Our award-winning design team creates breathtaking environments using florals, lighting, and sculptural elements.</p>
+            <ul class="service-feature-list">
+              <li>Custom floral arrangements</li>
+              <li>Architectural installations</li>
+              <li>Ambient lighting design</li>
+              <li>Table & linen styling</li>
+              <li>Photo backdrop creation</li>
+            </ul>
+            <a href="booking.html" class="btn-gold d-inline-block mt-4" style="padding:10px 22px;font-size:.78rem">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catering -->
+      <div class="col-md-6 col-xl-4 animate-on-scroll delay-2">
+        <div class="service-detail-card">
+          <div style="overflow:hidden">
+            <img class="service-detail-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Catering" loading="lazy" />
+          </div>
+          <div class="service-detail-body">
+            <div class="service-icon" style="width:48px;height:48px;font-size:1.2rem;margin-bottom:14px">🍽️</div>
+            <div class="service-title">Gourmet Catering</div>
+            <p class="service-desc">Michelin-inspired menus crafted by celebrity chefs — from live stations to plated fine-dining experiences.</p>
+            <ul class="service-feature-list">
+              <li>Multi-cuisine live stations</li>
+              <li>Plated fine-dining service</li>
+              <li>Custom bar & mocktail menus</li>
+              <li>Dietary & allergy awareness</li>
+              <li>Wedding cake design</li>
+            </ul>
+            <a href="booking.html" class="btn-gold d-inline-block mt-4" style="padding:10px 22px;font-size:.78rem">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photography -->
+      <div class="col-md-6 col-xl-4 animate-on-scroll delay-3">
+        <div class="service-detail-card">
+          <div style="overflow:hidden">
+            <img class="service-detail-img" src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600&q=80" alt="Photography" loading="lazy" />
+          </div>
+          <div class="service-detail-body">
+            <div class="service-icon" style="width:48px;height:48px;font-size:1.2rem;margin-bottom:14px">📸</div>
+            <div class="service-title">Photography & Film</div>
+            <p class="service-desc">Cinematic wedding films and editorial photography that capture every emotion, every look, every perfect imperfection.</p>
+            <ul class="service-feature-list">
+              <li>Cinematic wedding films</li>
+              <li>Editorial photography</li>
+              <li>Drone aerial coverage</li>
+              <li>Same-day photo delivery</li>
+              <li>Photo album design</li>
+            </ul>
+            <a href="booking.html" class="btn-gold d-inline-block mt-4" style="padding:10px 22px;font-size:.78rem">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section style="padding:90px 0;background:var(--dark-2)">
+  <div class="container">
+    <div class="text-center mb-5 animate-on-scroll">
+      <div class="section-label">Transparent Pricing</div>
+      <h2 class="section-title">Choose Your <em>Package</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-subtitle">Flexible packages for every vision and budget. All plans include a dedicated event coordinator.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-4 animate-on-scroll delay-1">
+        <div class="pricing-card">
+          <div class="pricing-tier">Essentials</div>
+          <div class="pricing-price"><sup>₹</sup>49,999</div>
+          <div class="pricing-period">starting price</div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Dedicated coordinator</li>
+            <li><i class="fas fa-check"></i> Venue assistance</li>
+            <li><i class="fas fa-check"></i> Basic décor package</li>
+            <li><i class="fas fa-check"></i> Catering coordination</li>
+            <li><i class="fas fa-check"></i> Day-of management</li>
+            <li style="opacity:.4"><i class="fas fa-times"></i> Photography</li>
+            <li style="opacity:.4"><i class="fas fa-times"></i> Floral design</li>
+          </ul>
+          <a href="booking.html" class="btn-outline-gold d-block text-center">Get Started</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 animate-on-scroll delay-2">
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Popular</div>
+          <div class="pricing-tier">Signature</div>
+          <div class="pricing-price"><sup>₹</sup>1,49,999</div>
+          <div class="pricing-period">starting price</div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Senior coordinator</li>
+            <li><i class="fas fa-check"></i> Venue scouting & booking</li>
+            <li><i class="fas fa-check"></i> Premium décor & florals</li>
+            <li><i class="fas fa-check"></i> Full catering management</li>
+            <li><i class="fas fa-check"></i> Photography package</li>
+            <li><i class="fas fa-check"></i> Entertainment booking</li>
+            <li><i class="fas fa-check"></i> Guest management</li>
+          </ul>
+          <a href="booking.html" class="btn-gold d-block text-center">Book Now</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 animate-on-scroll delay-3">
+        <div class="pricing-card">
+          <div class="pricing-tier">Luxury</div>
+          <div class="pricing-price"><sup>₹</sup>3,99,999</div>
+          <div class="pricing-period">starting price</div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Dedicated senior team</li>
+            <li><i class="fas fa-check"></i> Destination event support</li>
+            <li><i class="fas fa-check"></i> Bespoke theme design</li>
+            <li><i class="fas fa-check"></i> Celebrity chef catering</li>
+            <li><i class="fas fa-check"></i> Cinematic film & photography</li>
+            <li><i class="fas fa-check"></i> Luxury gifting & favors</li>
+            <li><i class="fas fa-check"></i> Honeymoon planning</li>
+          </ul>
+          <a href="booking.html" class="btn-outline-gold d-block text-center">Inquire</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding:80px 0;background:var(--dark)">
+  <div class="container">
+    <div class="text-center mb-5 animate-on-scroll">
+      <div class="section-label">How We Work</div>
+      <h2 class="section-title">Our <em>Process</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 animate-on-scroll delay-1">
+        <div style="text-align:center;padding:30px 20px">
+          <div style="width:60px;height:60px;background:var(--gold-dim);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.5rem;color:var(--gold);font-weight:700;margin:0 auto 18px">1</div>
+          <div style="font-family:var(--font-display);font-size:1.2rem;color:var(--text);margin-bottom:10px">Discovery Call</div>
+          <p style="font-size:.88rem;color:var(--text-muted);line-height:1.7">We listen to your vision, understand your needs, and explore what's possible.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 animate-on-scroll delay-2">
+        <div style="text-align:center;padding:30px 20px">
+          <div style="width:60px;height:60px;background:var(--gold-dim);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.5rem;color:var(--gold);font-weight:700;margin:0 auto 18px">2</div>
+          <div style="font-family:var(--font-display);font-size:1.2rem;color:var(--text);margin-bottom:10px">Custom Proposal</div>
+          <p style="font-size:.88rem;color:var(--text-muted);line-height:1.7">Our team crafts a bespoke proposal with mood boards, timeline, and transparent pricing.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 animate-on-scroll delay-3">
+        <div style="text-align:center;padding:30px 20px">
+          <div style="width:60px;height:60px;background:var(--gold-dim);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.5rem;color:var(--gold);font-weight:700;margin:0 auto 18px">3</div>
+          <div style="font-family:var(--font-display);font-size:1.2rem;color:var(--text);margin-bottom:10px">Planning & Design</div>
+          <p style="font-size:.88rem;color:var(--text-muted);line-height:1.7">We coordinate vendors, design every element, and keep you updated at every step.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 animate-on-scroll delay-4">
+        <div style="text-align:center;padding:30px 20px">
+          <div style="width:60px;height:60px;background:var(--gold-dim);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.5rem;color:var(--gold);font-weight:700;margin:0 auto 18px">4</div>
+          <div style="font-family:var(--font-display);font-size:1.2rem;color:var(--text);margin-bottom:10px">Event Day Magic</div>
+          <p style="font-size:.88rem;color:var(--text-muted);line-height:1.7">We handle everything so you can relax, celebrate, and create memories.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">Event<span>ara</span></div>
+        <p class="footer-desc">Creating extraordinary moments since 2009.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-soc-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-soc-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-soc-btn"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="footer-soc-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-heading">Events</div>
+        <ul class="footer-links">
+          <li><a href="#">Weddings</a></li>
+          <li><a href="#">Birthdays</a></li>
+          <li><a href="#">Corporate</a></li>
+          <li><a href="#">Catering</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Newsletter</div>
+        <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px">Get event inspiration and exclusive offers.</p>
+        <div style="display:flex;gap:8px">
+          <input type="email" class="form-control" placeholder="Your email" />
+          <button class="btn-gold" style="padding:10px 18px;font-size:.78rem;white-space:nowrap">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>Eventara</span>. All rights reserved.</p>
+      <p><a href="#" style="color:var(--text-muted)">Privacy</a> · <a href="#" style="color:var(--text-muted)">Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

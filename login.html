@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Eventara</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Event<span>ara</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button id="darkModeToggle">☾ Dark</button>
+        <a href="booking.html" class="btn-gold">Book Now</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- AUTH SECTION -->
+<section class="auth-section">
+  <div class="container">
+    <div class="row justify-content-center g-5 align-items-center">
+
+      <!-- Left: Branding -->
+      <div class="col-lg-5 d-none d-lg-block animate-on-scroll">
+        <div style="padding:20px">
+          <div class="section-label">Welcome Back</div>
+          <h2 style="font-family:var(--font-display);font-size:3rem;color:var(--text);line-height:1.1;margin-bottom:20px">
+            Your <em style="color:var(--gold)">Events</em><br>Await You
+          </h2>
+          <p style="color:var(--text-muted);font-size:.95rem;line-height:1.8;margin-bottom:30px">
+            Sign in to manage your bookings, track your event planning journey, and access your personalized dashboard.
+          </p>
+
+          <div class="d-flex flex-column gap-3">
+            <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)">
+              <div style="width:40px;height:40px;background:var(--gold-dim);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">📅</div>
+              <div>
+                <div style="font-size:.88rem;font-weight:600;color:var(--text)">Manage Bookings</div>
+                <div style="font-size:.78rem;color:var(--text-muted)">View and track all your event bookings</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)">
+              <div style="width:40px;height:40px;background:var(--gold-dim);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">💬</div>
+              <div>
+                <div style="font-size:.88rem;font-weight:600;color:var(--text)">Direct Communication</div>
+                <div style="font-size:.78rem;color:var(--text-muted)">Chat with your event coordinator</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)">
+              <div style="width:40px;height:40px;background:var(--gold-dim);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🔔</div>
+              <div>
+                <div style="font-size:.88rem;font-weight:600;color:var(--text)">Live Updates</div>
+                <div style="font-size:.78rem;color:var(--text-muted)">Real-time progress on your event planning</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Auth Card -->
+      <div class="col-md-8 col-lg-5 animate-on-scroll delay-2">
+        <div class="auth-card">
+          <!-- Logo -->
+          <div class="auth-logo">Event<span>ara</span></div>
+          <p style="text-align:center;font-size:.82rem;color:var(--text-muted);margin-bottom:24px">Your luxury event planning portal</p>
+
+          <!-- Tabs -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="loginPanel">Sign In</button>
+            <button class="auth-tab" data-tab="registerPanel">Create Account</button>
+          </div>
+
+          <!-- LOGIN PANEL -->
+          <div id="loginPanel" class="auth-panel">
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label">Email Address *</label>
+                <input type="email" name="email" class="form-control" placeholder="you@email.com" required />
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" style="display:flex;justify-content:space-between">
+                  Password *
+                  <a href="#" style="color:var(--gold);font-size:.75rem;font-weight:600;text-transform:none;letter-spacing:0">Forgot password?</a>
+                </label>
+                <div style="position:relative">
+                  <input type="password" name="password" id="loginPwd" class="form-control" placeholder="••••••••" required />
+                  <button type="button" onclick="togglePwd('loginPwd', this)"
+                    style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.85rem">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="mb-4 d-flex align-items-center gap-2">
+                <input type="checkbox" id="rememberMe" style="width:16px;height:16px;accent-color:var(--gold)" />
+                <label for="rememberMe" style="font-size:.82rem;color:var(--text-muted);cursor:pointer">Remember me for 30 days</label>
+              </div>
+              <button type="submit" class="btn-gold d-block w-100 text-center">Sign In to Dashboard</button>
+
+              <div style="position:relative;text-align:center;margin:20px 0">
+                <div style="height:1px;background:var(--border)"></div>
+                <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--surface);padding:0 12px;font-size:.75rem;color:var(--text-muted)">or continue with</span>
+              </div>
+
+              <div class="d-flex gap-3">
+                <button type="button" style="flex:1;background:var(--dark-3);border:1px solid var(--border);color:var(--text);border-radius:var(--radius);padding:10px;font-size:.82rem;cursor:pointer;transition:all .3s ease"
+                  onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+                  <i class="fab fa-google me-2" style="color:#EA4335"></i>Google
+                </button>
+                <button type="button" style="flex:1;background:var(--dark-3);border:1px solid var(--border);color:var(--text);border-radius:var(--radius);padding:10px;font-size:.82rem;cursor:pointer;transition:all .3s ease"
+                  onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+                  <i class="fab fa-facebook-f me-2" style="color:#1877F2"></i>Facebook
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- REGISTER PANEL -->
+          <div id="registerPanel" class="auth-panel" style="display:none">
+            <form id="registerForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label">Full Name *</label>
+                <input type="text" name="name" class="form-control" placeholder="Your full name" required />
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email Address *</label>
+                <input type="email" name="email" class="form-control" placeholder="you@email.com" required />
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Phone Number *</label>
+                <input type="tel" name="phone" class="form-control" placeholder="+91 98765 43210" required />
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password *</label>
+                <div style="position:relative">
+                  <input type="password" name="password" id="regPwd" class="form-control" placeholder="Minimum 6 characters" required />
+                  <button type="button" onclick="togglePwd('regPwd', this)"
+                    style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.85rem">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="mb-4">
+                <label class="form-label">Confirm Password *</label>
+                <input type="password" name="confirm_password" class="form-control" placeholder="Repeat your password" required />
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="mb-4 d-flex align-items-start gap-2">
+                <input type="checkbox" id="termsCheck" style="width:16px;height:16px;accent-color:var(--gold);margin-top:2px;flex-shrink:0" />
+                <label for="termsCheck" style="font-size:.8rem;color:var(--text-muted);cursor:pointer;line-height:1.5">
+                  I agree to the <a href="#" style="color:var(--gold)">Terms of Service</a> and <a href="#" style="color:var(--gold)">Privacy Policy</a>
+                </label>
+              </div>
+              <button type="submit" class="btn-gold d-block w-100 text-center">Create My Account</button>
+            </form>
+          </div>
+
+          <p style="text-align:center;font-size:.75rem;color:var(--text-muted);margin-top:18px">
+            🔒 Your data is encrypted & 100% secure
+          </p>
+        </div>
+
+        <!-- Go back -->
+        <p style="text-align:center;margin-top:16px;font-size:.82rem;color:var(--text-muted)">
+          <a href="index.html" style="color:var(--gold)">← Back to Homepage</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+  function togglePwd(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon  = btn.querySelector('i');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.className = 'fas fa-eye-slash';
+    } else {
+      input.type = 'password';
+      icon.className = 'fas fa-eye';
+    }
+  }
+</script>
+</body>
+</html>

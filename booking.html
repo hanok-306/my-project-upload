@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book an Event — Eventara</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Event<span>ara</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button id="darkModeToggle">☾ Dark</button>
+        <a href="login.html" class="btn-outline-gold" style="padding:12px 20px;font-size:.78rem">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg">
+    <div class="page-hero-bg-img" style="background-image:url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1400&q=80')"></div>
+  </div>
+  <div class="container page-hero-content">
+    <div class="breadcrumb-custom">
+      <a href="index.html">Home</a> <span>/</span> <span style="color:var(--gold)">Book an Event</span>
+    </div>
+    <div class="section-label">Start Planning</div>
+    <h1 class="section-title" style="font-size:clamp(2.2rem,5vw,3.8rem)">Book Your <em>Dream Event</em></h1>
+  </div>
+</section>
+
+<!-- BOOKING SECTION -->
+<section class="booking-section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <!-- Info Sidebar -->
+      <div class="col-lg-4 animate-on-scroll">
+        <div class="section-label">Why Book With Us</div>
+        <h2 class="section-title" style="font-size:2rem">Let's Create <em>Magic</em></h2>
+        <div class="section-divider" style="margin:0 0 22px"></div>
+        <p style="color:var(--text-muted);font-size:.92rem;line-height:1.8;margin-bottom:28px">
+          Fill out the form and one of our expert coordinators will reach out within 24 hours to schedule your complimentary consultation.
+        </p>
+
+        <div class="d-flex flex-column gap-3">
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-info-text">
+              <h6>Call Us</h6>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-info-text">
+              <h6>Email Us</h6>
+              <p>book@eventara.in</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div class="contact-info-text">
+              <h6>Response Time</h6>
+              <p>Within 24 hours</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:32px;background:var(--gold-dim);border:1px solid var(--border);border-radius:var(--radius);padding:22px">
+          <div style="font-family:var(--font-display);font-size:1.1rem;color:var(--gold);margin-bottom:10px">✦ Free Consultation</div>
+          <p style="font-size:.85rem;color:var(--text-muted);line-height:1.7;margin:0">
+            Your first consultation call is completely free with no obligation. We'll listen to your vision and share what's possible.
+          </p>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="col-lg-8 animate-on-scroll delay-2">
+        <div class="form-card">
+          <div style="margin-bottom:30px">
+            <div class="section-label" style="justify-content:flex-start">Event Details</div>
+            <h3 style="font-family:var(--font-display);font-size:1.7rem;color:var(--text);margin-bottom:6px">Tell Us About Your Event</h3>
+            <p style="font-size:.88rem;color:var(--text-muted)">All fields marked with * are required.</p>
+          </div>
+
+          <form id="bookingForm" novalidate>
+            <!-- Row 1: Name + Email -->
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label">Full Name *</label>
+                <input type="text" name="name" class="form-control" placeholder="e.g. Priya Sharma" required />
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Email Address *</label>
+                <input type="email" name="email" class="form-control" placeholder="you@email.com" required />
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <!-- Row 2: Phone + Event Type -->
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label">Phone Number *</label>
+                <input type="tel" name="phone" class="form-control" placeholder="+91 98765 43210" required />
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Event Type *</label>
+                <select name="event-type" class="form-select" required>
+                  <option value="" disabled selected>Select event type</option>
+                  <option value="Wedding">💍 Wedding</option>
+                  <option value="Birthday Party">🎂 Birthday Party</option>
+                  <option value="Corporate Event">🏢 Corporate Event</option>
+                  <option value="Anniversary">🥂 Anniversary</option>
+                  <option value="Baby Shower">🍼 Baby Shower</option>
+                  <option value="Engagement">💎 Engagement</option>
+                  <option value="Social Gathering">🎉 Social Gathering</option>
+                  <option value="Other">✦ Other</option>
+                </select>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <!-- Row 3: Date + Guests -->
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label">Event Date *</label>
+                <input type="date" name="date" class="form-control" required />
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Expected Guests *</label>
+                <select name="guests" class="form-select" required>
+                  <option value="" disabled selected>Select guest count</option>
+                  <option value="Under 50">Under 50</option>
+                  <option value="50–100">50 – 100</option>
+                  <option value="100–300">100 – 300</option>
+                  <option value="300–500">300 – 500</option>
+                  <option value="500+">500+</option>
+                </select>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <!-- Row 4: Budget + Venue -->
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label">Approximate Budget</label>
+                <select name="budget" class="form-select">
+                  <option value="" disabled selected>Select budget range</option>
+                  <option value="Under 1L">Under ₹1 Lakh</option>
+                  <option value="1L–3L">₹1L – ₹3L</option>
+                  <option value="3L–7L">₹3L – ₹7L</option>
+                  <option value="7L–15L">₹7L – ₹15L</option>
+                  <option value="15L+">₹15L+</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Preferred City</label>
+                <input type="text" name="city" class="form-control" placeholder="e.g. Mumbai, Jaipur" />
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="mb-4">
+              <label class="form-label">Tell Us More *</label>
+              <textarea name="message" class="form-control" rows="4"
+                placeholder="Share your vision, theme ideas, special requirements, or any questions…" required></textarea>
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- Services checkboxes -->
+            <div class="mb-4">
+              <label class="form-label">Services Interested In</label>
+              <div class="row g-2">
+                <div class="col-6 col-md-4">
+                  <div style="background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                    onclick="this.classList.toggle('selected');this.style.borderColor=this.classList.contains('selected')?'var(--gold)':'var(--border)'">
+                    <span style="font-size:1rem">💍</span>
+                    <span style="font-size:.8rem;color:var(--text)">Wedding Planning</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div style="background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                    onclick="this.classList.toggle('selected');this.style.borderColor=this.classList.contains('selected')?'var(--gold)':'var(--border)'">
+                    <span style="font-size:1rem">🌸</span>
+                    <span style="font-size:.8rem;color:var(--text)">Floral & Décor</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div style="background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                    onclick="this.classList.toggle('selected');this.style.borderColor=this.classList.contains('selected')?'var(--gold)':'var(--border)'">
+                    <span style="font-size:1rem">🍽️</span>
+                    <span style="font-size:.8rem;color:var(--text)">Catering</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div style="background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                    onclick="this.classList.toggle('selected');this.style.borderColor=this.classList.contains('selected')?'var(--gold)':'var(--border)'">
+                    <span style="font-size:1rem">📸</span>
+                    <span style="font-size:.8rem;color:var(--text)">Photography</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div style="background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                    onclick="this.classList.toggle('selected');this.style.borderColor=this.classList.contains('selected')?'var(--gold)':'var(--border)'">
+                    <span style="font-size:1rem">🎵</span>
+                    <span style="font-size:.8rem;color:var(--text)">Entertainment</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div style="background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer"
+                    onclick="this.classList.toggle('selected');this.style.borderColor=this.classList.contains('selected')?'var(--gold)':'var(--border)'">
+                    <span style="font-size:1rem">🏨</span>
+                    <span style="font-size:.8rem;color:var(--text)">Venue Booking</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+              <button type="submit" class="btn-gold">
+                <i class="fas fa-calendar-check me-2"></i>Submit Booking Request
+              </button>
+              <p style="font-size:.75rem;color:var(--text-muted);margin:0">
+                By submitting, you agree to our <a href="#" style="color:var(--gold)">Privacy Policy</a>.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT HAPPENS NEXT -->
+<section style="padding:70px 0;background:var(--dark-2)">
+  <div class="container">
+    <div class="text-center mb-4 animate-on-scroll">
+      <div class="section-label">After You Submit</div>
+      <h2 class="section-title">What Happens <em>Next?</em></h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4 text-center animate-on-scroll delay-1">
+        <div style="width:50px;height:50px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 14px">📧</div>
+        <div style="font-family:var(--font-display);font-size:1.1rem;color:var(--text);margin-bottom:8px">Confirmation Email</div>
+        <p style="font-size:.85rem;color:var(--text-muted)">You'll receive a confirmation within minutes with your request details.</p>
+      </div>
+      <div class="col-md-4 text-center animate-on-scroll delay-2">
+        <div style="width:50px;height:50px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 14px">📞</div>
+        <div style="font-family:var(--font-display);font-size:1.1rem;color:var(--text);margin-bottom:8px">Coordinator Calls</div>
+        <p style="font-size:.85rem;color:var(--text-muted)">Your dedicated coordinator will call within 24 hours to schedule a consultation.</p>
+      </div>
+      <div class="col-md-4 text-center animate-on-scroll delay-3">
+        <div style="width:50px;height:50px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 14px">✨</div>
+        <div style="font-family:var(--font-display);font-size:1.1rem;color:var(--text);margin-bottom:8px">Planning Begins</div>
+        <p style="font-size:.85rem;color:var(--text-muted)">After your consultation, we craft a personalized proposal for your dream event.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">Event<span>ara</span></div>
+        <p class="footer-desc">Creating extraordinary moments since 2009.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-soc-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-soc-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-soc-btn"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="footer-soc-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-heading">Events</div>
+        <ul class="footer-links">
+          <li><a href="services.html">Weddings</a></li>
+          <li><a href="services.html">Birthdays</a></li>
+          <li><a href="services.html">Corporate</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Newsletter</div>
+        <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:16px">Get inspiration and exclusive offers.</p>
+        <div style="display:flex;gap:8px">
+          <input type="email" class="form-control" placeholder="Your email" />
+          <button class="btn-gold" style="padding:10px 18px;font-size:.78rem;white-space:nowrap">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>Eventara</span>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+  // Set min date to today
+  const dateInput = document.querySelector('input[type="date"]');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+</script>
+</body>
+</html>
